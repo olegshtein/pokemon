@@ -17,10 +17,16 @@ function AuthPage() {
 
   return (
     <Flex
+      vertical
       align="center"
       justify="center"
+      gap="medium"
       style={{ height: '100vh' }}
     >
+      <img
+        src="src/assets/images/logo.png"
+        alt=""
+      />
       <Card style={{ width: 400 }}>
         <Tabs
           defaultActiveKey="1"
