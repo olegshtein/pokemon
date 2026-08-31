@@ -1,7 +1,10 @@
+import AuthPage from './pages/Auth/AuthPage'
 import './App.css'
 
 function App() {
-  return <></>
+  return (
+    <AuthPage />
+  )
 }
 
 export default App
