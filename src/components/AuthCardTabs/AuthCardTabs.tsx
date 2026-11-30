@@ -1,5 +1,6 @@
 import { Tabs } from 'antd'
 import type { TabsProps } from 'antd'
+import { useNavigate } from 'react-router'
 
 interface Props {
   mode: 'sign-up' | 'sign-in'
@@ -8,35 +9,25 @@ interface Props {
 const AuthCardTabs = (props: Props) => {
   const { mode } = props
 
+  const navigate = useNavigate()
+
   const tabs: TabsProps['items'] = [
     {
-      key: '1',
+      key: 'sign-up',
       label: 'Sign up',
       children: 'Форма регистрации',
     },
     {
-      key: '2',
+      key: 'sign-in',
       label: 'Sign in',
       children: 'Форма авторизации',
     },
   ]
 
-  const getTabsDefaultActiveKey = (mode: 'sign-up' | 'sign-in') => {
-    switch (mode) {
-      case 'sign-up':
-        return '1'
-
-      case 'sign-in':
-        return '2'
-
-      default:
-        throw new Error('mode is unknown')
-    }
-  }
-
   return (
     <Tabs
-      defaultActiveKey={getTabsDefaultActiveKey(mode)}
+      activeKey={mode}
+      onChange={(key) => navigate(`/auth/${key}`)}
       items={tabs}
       centered
     />
