@@ -1,7 +1,13 @@
 import { Card, Flex, Tabs } from 'antd'
 import type { TabsProps } from 'antd'
 
-function AuthPage() {
+interface AuthPageProps {
+  mode: 'sign-up' | 'sign-in'
+}
+
+function AuthPage(props: AuthPageProps) {
+  const { mode } = props
+
   const tabs: TabsProps['items'] = [
     {
       key: '1',
@@ -14,6 +20,19 @@ function AuthPage() {
       children: 'Форма авторизации',
     },
   ]
+
+  const getTabsDefaultActiveKey = (mode: 'sign-up' | 'sign-in') => {
+    switch (mode) {
+      case 'sign-up':
+        return '1'
+
+      case 'sign-in':
+        return '2'
+
+      default:
+        throw new Error('mode is unknown')
+    }
+  }
 
   return (
     <Flex
@@ -29,7 +48,7 @@ function AuthPage() {
       />
       <Card style={{ width: 400 }}>
         <Tabs
-          defaultActiveKey="1"
+          defaultActiveKey={getTabsDefaultActiveKey(mode)}
           items={tabs}
           centered
         />
