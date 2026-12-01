@@ -1,10 +1,7 @@
 import { Tabs } from 'antd'
-import type { TabsProps } from 'antd'
 import { useNavigate } from 'react-router'
-
-interface Props {
-  mode: 'sign-up' | 'sign-in'
-}
+import type { TabsProps } from 'antd'
+import type { Props } from './AuthCardTabs.types'
 
 const AuthCardTabs = (props: Props) => {
   const { mode } = props
