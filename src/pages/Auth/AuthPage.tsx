@@ -1,21 +1,22 @@
 import { Card, Flex } from 'antd'
 import { Outlet } from 'react-router'
+import styles from './AuthPage.module.css'
 
 function AuthPage() {
 
   return (
     <Flex
-      vertical
+      className={styles.flex}
       align="center"
       justify="center"
       gap="medium"
-      style={{ height: '100vh' }}
+      vertical
     >
       <img
         src="src/assets/images/logo.png"
         alt=""
       />
-      <Card style={{ width: 400 }}>
+      <Card className={styles.card}>
         <Outlet />
       </Card>
     </Flex>
