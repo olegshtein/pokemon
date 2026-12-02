@@ -1,5 +1,7 @@
 import { Tabs } from 'antd'
 import { useNavigate } from 'react-router'
+import SignUpForm from '../SignUpForm/SignUpForm'
+import SignInForm from '../SignInForm/SignInForm'
 import type { TabsProps } from 'antd'
 import type { Props } from './AuthCardTabs.types'
 
@@ -12,12 +14,12 @@ const AuthCardTabs = (props: Props) => {
     {
       key: 'sign-up',
       label: 'Sign up',
-      children: 'Форма регистрации',
+      children: <SignUpForm />,
     },
     {
       key: 'sign-in',
       label: 'Sign in',
-      children: 'Форма авторизации',
+      children: <SignInForm />,
     },
   ]
 
