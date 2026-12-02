@@ -13,7 +13,7 @@ function AuthPage() {
       vertical
     >
       <img
-        src="src/assets/images/logo.png"
+        src="/src/assets/images/logo.png"
         alt=""
       />
       <Card className={styles.card}>
